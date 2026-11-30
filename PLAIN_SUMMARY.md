@@ -46,16 +46,17 @@ No finding in this sample scored below 4.0.
 ## What I checked
 
 - Eight specific problems, each with one hand-written request sent to the app from the outside, the way a user or a stranger would send it. No automated scanner.
-- Logins used: an ordinary member of Northwind, an ordinary member of Contoso, a forged login pass, and none at all (for the billing notice).
-- The original version and the fixed version, with exactly the same requests.
+- Logins used: an ordinary member of Northwind, an ordinary member of Contoso, the Northwind admin (only for a normal settings change), a forged login pass, and none at all (for the billing notices).
+- The eight attack requests on the original version and on the fixed version, exactly the same on both.
 - That each fix is what closes its problem: undoing any one fix makes its check fail again.
+- That the fixed version still lets normal use through: one ordinary request per fixed area still works on it (a member reading their own company's record, the admin changing a setting, a valid login, a correctly signed and recent billing notice, a plain file name, an edit of the title and text, and a change marked as coming from the app's own site with its anti-forgery token), and for #7 the assistant returns a normal summary.
 - Each severity and score, computed from its CVSS 3.1 vector; a test fails if a number in this summary differs from it.
 
 ## What I could not confirm
 
-- That the fixed version still lets normal use through: the retest re-sends only the eight attack requests, and apart from the assistant's summary (#7) no test checks that an ordinary request still works.
+- Every ordinary use of the fixed version: each fixed area got one ordinary request, not a full walk through the app.
 - Anything beyond these eight. The app was built to contain these eight problems, so the review found what it looked for; a real app can have problems this sample never tests.
-- What an admin can see or change: the sample has an admin user, but no check logged in as one.
+- What an admin can see or change beyond one normal settings change: no attack request was sent as the admin.
 - How logins are issued: there is no login page or password here, only test login passes.
 - How a real AI model behaves: #7 is shown where the instructions are built, against a local stand-in.
 - What a browser does: #8 is shown at the request level, with no browser or web page.

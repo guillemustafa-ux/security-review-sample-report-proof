@@ -20,6 +20,9 @@ A review is only as good as its evidence. This one is itself tested:
 3. **Reverting a fix breaks the suite** — each file in [`footguns/`](footguns/) reverts exactly one
    v2 remediation; `npm run footgun <name>` passes only when exactly the tests named in
    [`footguns/manifest.json`](footguns/manifest.json) go red and every other test stays green.
+4. **Every fix still lets normal use through** — one legitimate request per fixed area succeeds on
+   v2 (`(g1)`..`(g6)`, `(g8)`; item 7 by `(b7)` and `(e)`), so a fix that blocks its own area
+   entirely fails the suite.
 
 So the suite does not just assert that v2 is safe — it demonstrates that it would notice if v2 stopped
 being safe.
@@ -63,7 +66,7 @@ Node 22.12 or later (declared in `engines`; developed on Node 24). No Docker, no
 ```bash
 npm ci
 npx tsc --noEmit
-npm test                      # 32 tests: 8 v1 probes, 8 v2 probes, CVSS, report, LLM stub, plain summary
+npm test                      # 39 tests: 8 v1 probes, 8 v2 probes, 7 v2 normal-use, CVSS, report, LLM stub, plain summary
 npm run review -- v1          # writes SAMPLE_REPORT.md for v1 (findings open)
 npm run review -- v2          # writes SAMPLE_REPORT.md for v2 (all closed)
 npm run footgun revert-object-auth   # revert one v2 fix; the suite must bite
@@ -133,7 +136,7 @@ src/app-v1/controls.ts      the eight planted weaknesses (one function per item)
 src/app-v2/controls.ts      the eight remediations, parallel in shape
 src/review/                 probes (one per finding), run harness, findings metadata, report generator
 src/cli.ts                  npm run review -- v1|v2
-test/                       probe suite (a/b), CVSS (c), report (d), LLM stub (e), plain summary (f)
+test/                       probe suite (a/b), normal use (g), CVSS (c), report (d), LLM stub (e), plain summary (f)
 footguns/                   one patch per remediation + manifest of the tests it must fail
 scripts/footgun.mjs         apply, run, revert, strict verdict
 ```
