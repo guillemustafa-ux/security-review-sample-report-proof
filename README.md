@@ -1,6 +1,6 @@
 # security-review-sample-report-proof
 
-An independent security review you can audit, end to end. A tiny synthetic multi-tenant API ships in
+A security review of my own demo app that you can audit, end to end. A tiny synthetic multi-tenant API ships in
 two versions: **v1** with eight planted weaknesses from the OWASP Top 10, and **v2** with every one
 remediated. An automated review suite drives the app through its public HTTP surface, **finds** each
 weakness on v1, **confirms it is closed** on v2, scores it with CVSS 3.1, and writes a redacted
@@ -105,7 +105,7 @@ This repo is shaped to answer what security clients actually ask for:
 - **"A retest of every Critical and High fix."** All eight fixes are retested; the Critical/High ones
   (items 2, 3, 4) are included.
 - **"A redacted / anonymised sample report."** `SAMPLE_REPORT.md` uses synthetic tenant names and no
-  real hosts — it *is* the redacted sample.
+  real hosts. It is a demo report, not a redacted client report.
 - **"An automated scan alone will not be accepted: we need manual testing."** There is no scanner here.
   Each probe is a hand-written request sequence targeting one class of flaw, the way manual testing
   works; the automation is only the harness that re-runs them.
