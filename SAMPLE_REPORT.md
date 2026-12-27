@@ -27,6 +27,6 @@
 
 ## Method
 
-- Independent review driving the app through its public HTTP surface; one deterministic probe per finding.
+- Review driving the app through its public HTTP surface; one deterministic probe per finding.
 - Manual-style probes, not an automated scanner: each finding is reproduced by a specific request sequence.
 - Retest re-runs every probe against v2 (the fixed version) and records the result in the Retest column.

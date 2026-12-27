@@ -59,7 +59,7 @@ export function renderReport(target: Version, items: ItemResult[]): string {
   lines.push('');
   lines.push('## Method');
   lines.push('');
-  lines.push('- Independent review driving the app through its public HTTP surface; one deterministic probe per finding.');
+  lines.push('- Review driving the app through its public HTTP surface; one deterministic probe per finding.');
   lines.push('- Manual-style probes, not an automated scanner: each finding is reproduced by a specific request sequence.');
   lines.push('- Retest re-runs every probe against v2 (the fixed version) and records the result in the Retest column.');
   lines.push('');
